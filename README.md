@@ -35,6 +35,13 @@
 
 ---
 
+## 선생님 자료 받기
+
+- 어휘 퀴즈 첫 화면 아래 **선생님 자료 받기**: 월호별 단계 숙제지 PDF (`files/2026-12/`). 누구나 받을 수 있어요. 새 월호를 올릴 때 `files/2027-01/`처럼 폴더를 만들고 `index.html`의 목록을 바꿔요.
+- 중등(`hanja.html`)·고등(`high.html`) 페이지 아래 **선생님 자료 받기**: 20차시 시험지 PDF·한글(HWP). 파일은 비밀번호로 잠가서 `files/locked/*.bin`에 두고, 목록은 `data/files-mid.js`·`data/files-high.js`예요. 비밀번호로 페이지를 연 다음에만 풀려요 (`js/locked-files.js`).
+
+---
+
 ## 올리는 방법
 
 `main`에 올리면 GitHub Actions가 `scripts/check.mjs`로 점검하고, 통과하면 사이트에 반영돼요 (1~2분). 처음 한 번 **Settings → Pages → Source를 GitHub Actions**로 바꿔 두어야 해요.

@@ -61,3 +61,10 @@
 /* 음훈 없는 자료(고등 맥잡기 어휘): 한자만 한 줄로, 예문 출처 */
 .hplain{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:var(--muted)}
 .hsrc{font-size:13px;color:var(--muted)}
+/* 선생님 자료 받기 (비밀번호로 연 뒤 내려받기) */
+.files{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.files summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--muted)}
+.fnote{font-size:13px;color:var(--muted);margin:8px 0}
+#fileList{display:grid;gap:8px}
+.fileBtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px;font:inherit;color:inherit;cursor:pointer}
+.fileBtn b{font-size:16px}.fileBtn span{font-size:12.5px;color:var(--muted);word-break:keep-all}
