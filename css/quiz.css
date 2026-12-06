@@ -64,5 +64,6 @@ mark{background:none;color:var(--o-dark);font-weight:900}
 .files summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--muted)}
 .fnote{font-size:13px;color:var(--muted);margin:8px 0}
 .fileGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fileBtn{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
+.fileBtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}
 .fileBtn b{font-size:16px}.fileBtn span{font-size:12px;color:var(--muted)}
+.filePw{display:flex;align-items:center;gap:8px;margin:0 0 10px}.filePw label{font-size:14px;font-weight:700}.filePw input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}

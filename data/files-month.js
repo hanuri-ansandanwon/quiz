@@ -1,0 +1,75 @@
+// 어휘 퀴즈 첫 화면 '선생님 자료 받기': 12월호 단계별 숙제지 (정답이 있어서 비밀번호 1919로 잠가 둬요)
+window.LOCKED_FILES = [
+ {
+  "label": "어휘1",
+  "name": "한우리 어휘 숙제_어휘1.pdf",
+  "path": "files/locked/2026-12-1.bin",
+  "salt": "U2PXGoq87lvIh8ngTF4pGA==",
+  "iv": "aet0Cdyo+ZCUemG1",
+  "it": 250000,
+  "size": 83693
+ },
+ {
+  "label": "어휘2",
+  "name": "한우리 어휘 숙제_어휘2.pdf",
+  "path": "files/locked/2026-12-2.bin",
+  "salt": "48Uus3xf/2jQnANXrOLxEw==",
+  "iv": "JtfHeOSxdLKo4tn2",
+  "it": 250000,
+  "size": 81031
+ },
+ {
+  "label": "독서1",
+  "name": "한우리 어휘 숙제_독서1.pdf",
+  "path": "files/locked/2026-12-3.bin",
+  "salt": "6KdpM7fhrSrEUj95aMba2A==",
+  "iv": "gNvOFjLsAmCyZYj/",
+  "it": 250000,
+  "size": 74781
+ },
+ {
+  "label": "독서2",
+  "name": "한우리 어휘 숙제_독서2.pdf",
+  "path": "files/locked/2026-12-4.bin",
+  "salt": "2sfvHZLh68CTjRi5EvM9XA==",
+  "iv": "DQ6haLXIUQUV2XV+",
+  "it": 250000,
+  "size": 71975
+ },
+ {
+  "label": "논리1",
+  "name": "한우리 어휘 숙제_논리1.pdf",
+  "path": "files/locked/2026-12-5.bin",
+  "salt": "1h7/T+3lk8rMZD6PVwsnGw==",
+  "iv": "XYiQeVtVzpTzleNW",
+  "it": 250000,
+  "size": 71993
+ },
+ {
+  "label": "논리2",
+  "name": "한우리 어휘 숙제_논리2.pdf",
+  "path": "files/locked/2026-12-6.bin",
+  "salt": "jPq6JB2NVVzhtG0pFZDxzA==",
+  "iv": "h3pzo47IQX3hUoyM",
+  "it": 250000,
+  "size": 67393
+ },
+ {
+  "label": "소1",
+  "name": "한우리 어휘_소1.pdf",
+  "path": "files/locked/2026-12-7.bin",
+  "salt": "8bhC5L3fykWhaQNUDjqd1g==",
+  "iv": "Lsgks4C0ZNnhmnxx",
+  "it": 250000,
+  "size": 516815
+ },
+ {
+  "label": "소2",
+  "name": "한우리 어휘_소2.pdf",
+  "path": "files/locked/2026-12-8.bin",
+  "salt": "7V+MioihpsV114uQzoppCQ==",
+  "iv": "AK8qB5/P8Ug7Ja/T",
+  "it": 250000,
+  "size": 485918
+ }
+];

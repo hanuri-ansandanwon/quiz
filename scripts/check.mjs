@@ -58,7 +58,7 @@ else {
 
 // 선생님 자료: 숙제지 링크(files/...)와 잠긴 파일(files/locked)이 실제로 있는지
 for (const page of ["index.html"]) for (const [, href] of readFileSync(page, "utf8").matchAll(/<a[^>]*\bhref="(files\/[^"]+)"/g)) if (!existsSync(href)) errors.push(`${page}: 내려받을 파일이 없어요: ${href}`);
-for (const f of ["data/files-mid.js", "data/files-high.js"]) { const L = loadData(f, "LOCKED_FILES"); if (L) for (const x of L) if (!existsSync(x.path)) errors.push(`${f}: 잠긴 파일이 없어요: ${x.path}`); }
+for (const f of ["data/files-month.js", "data/files-mid.js", "data/files-high.js"]) { const L = loadData(f, "LOCKED_FILES"); if (L) for (const x of L) if (!existsSync(x.path)) errors.push(`${f}: 잠긴 파일이 없어요: ${x.path}`); }
 
 if (errors.length) { console.error("점검 실패:\n- " + errors.join("\n- ")); process.exit(1); }
 console.log("점검 통과");

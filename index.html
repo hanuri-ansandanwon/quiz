@@ -27,17 +27,12 @@
     <div class="grid" id="levelList"></div>
     <details class="files">
       <summary>선생님 자료 받기 · 12월호 숙제지</summary>
-      <p class="fnote">단계별 어휘 숙제지(PDF)예요. 파일 끝에 선생님용 정답이 있어요.</p>
-      <div class="fileGrid">
-        <a class="fileBtn" href="files/2026-12/한우리 어휘 숙제_어휘1.pdf" download="한우리 어휘 숙제_어휘1.pdf"><b>어휘1</b><span>12월호 숙제지 PDF</span></a>
-        <a class="fileBtn" href="files/2026-12/한우리 어휘 숙제_어휘2.pdf" download="한우리 어휘 숙제_어휘2.pdf"><b>어휘2</b><span>12월호 숙제지 PDF</span></a>
-        <a class="fileBtn" href="files/2026-12/한우리 어휘 숙제_독서1.pdf" download="한우리 어휘 숙제_독서1.pdf"><b>독서1</b><span>12월호 숙제지 PDF</span></a>
-        <a class="fileBtn" href="files/2026-12/한우리 어휘 숙제_독서2.pdf" download="한우리 어휘 숙제_독서2.pdf"><b>독서2</b><span>12월호 숙제지 PDF</span></a>
-        <a class="fileBtn" href="files/2026-12/한우리 어휘 숙제_논리1.pdf" download="한우리 어휘 숙제_논리1.pdf"><b>논리1</b><span>12월호 숙제지 PDF</span></a>
-        <a class="fileBtn" href="files/2026-12/한우리 어휘 숙제_논리2.pdf" download="한우리 어휘 숙제_논리2.pdf"><b>논리2</b><span>12월호 숙제지 PDF</span></a>
-        <a class="fileBtn" href="files/2026-12/한우리 어휘_소1.pdf" download="한우리 어휘_소1.pdf"><b>소1</b><span>12월호 숙제지 PDF</span></a>
-        <a class="fileBtn" href="files/2026-12/한우리 어휘_소2.pdf" download="한우리 어휘_소2.pdf"><b>소2</b><span>12월호 숙제지 PDF</span></a>
-      </div>
+      <p class="fnote">단계별 어휘 숙제지(PDF)예요. 정답이 들어 있어서 선생님 비밀번호로 잠겨 있어요.</p>
+      <form class="filePw" id="filePwForm">
+        <label for="filePw">비밀번호</label>
+        <input id="filePw" type="password" inputmode="numeric" autocomplete="off" placeholder="선생님 비밀번호">
+      </form>
+      <div class="fileGrid" id="fileList"></div>
     </details>
     <p style="margin:14px 0 0;text-align:right"><a href="hanja.html" style="font-size:11px;color:var(--line);text-decoration:none">중등</a> <a href="high.html" style="font-size:11px;color:var(--line);text-decoration:none;margin-left:6px">고등</a></p>
   </section>
@@ -99,5 +94,7 @@
 </main>
 <script src="data/vocab.js?v=__V__"></script>
 <script src="js/quiz.js?v=__V__"></script>
+<script src="data/files-month.js?v=__V__"></script>
+<script src="js/locked-files.js?v=__V__"></script>
 </body>
 </html>
