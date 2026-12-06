@@ -49,7 +49,9 @@ function startHanja(DATA) {
       var all = tag(d.hanja || [], "hanja", n).concat(tag(d.saja || [], "saja", n));
       return ALLMAX && all.length > ALLMAX ? shuffle(all).slice(0, ALLMAX) : all;
     }
-    return tag(d[st.kind].slice(st.from, st.to), st.kind, n);
+    var list = d[st.kind] || [];
+    if (st.parts) { var per = Math.ceil(list.length / st.parts); return tag(list.slice(st.part * per, (st.part + 1) * per), st.kind, n); } // 앞·뒤 절반처럼 나누기
+    return tag(list.slice(st.from, st.to), st.kind, n);
   }
   function tag(list, kind, n) { return list.map(function (w) { var o = {}; for (var k in w) o[k] = w[k]; o.kind = kind; o.n = n; return o; }); }
 
@@ -109,7 +111,8 @@ function startHanja(DATA) {
       b.appendChild(el("span", "no", open ? String(s + 1) : "🔒"));
       var tx = el("span", "tx"); tx.appendChild(el("b", null, (s + 1) + "단계 · " + S.name));
       var bs = ((prog.best[n] || [])[s]) || 0;
-      tx.appendChild(el("span", null, (S.sub || "낱말 5개 · 문제 10개") + (bs ? " · 최고 " + bs + "점" : "")));
+      var cnt = wordsOf(n, s).length, sub = S.sub || (S.kind === "all" ? cnt + "개 모두 섞어서" : "낱말 " + cnt + "개 · 문제 " + cnt * 2 + "개");
+      tx.appendChild(el("span", null, sub + (bs ? " · 최고 " + bs + "점" : "")));
       b.appendChild(tx);
       b.appendChild(el("span", "st", stars ? "★★★".slice(0, stars) + "☆☆☆".slice(stars) : ""));
       b.addEventListener("click", function () { startStage(s); });
