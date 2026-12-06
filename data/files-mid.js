@@ -8,14 +8,5 @@ window.LOCKED_FILES = [
   "iv": "Gio8ddYYpGSJyQWe",
   "it": 250000,
   "size": 606083
- },
- {
-  "name": "중등 한자어 사자성어 시험지 20차시.hwp",
-  "label": "한글(HWP)",
-  "path": "files/locked/mid-2.bin",
-  "salt": "jxFkGodWaK0rylwTnd1dZQ==",
-  "iv": "/4K3OFUJBUrsoM7g",
-  "it": 250000,
-  "size": 162816
  }
 ];

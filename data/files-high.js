@@ -8,14 +8,5 @@ window.LOCKED_FILES = [
   "iv": "4vzyKZB1+UM05PKX",
   "it": 250000,
   "size": 463917
- },
- {
-  "name": "고등 맥잡기 어휘 시험지 20차시.hwp",
-  "label": "한글(HWP)",
-  "path": "files/locked/high-2.bin",
-  "salt": "qqn5wcsKDiRQ0dLQSFWfWQ==",
-  "iv": "LdZOrkFiLq4CFcs+",
-  "it": 250000,
-  "size": 168448
  }
 ];
