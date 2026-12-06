@@ -58,3 +58,6 @@
 .lockform input:focus{outline:none;border-color:var(--o)}
 .lockform button{flex:none;padding:0 22px;border-radius:12px}
 .lockmsg{min-height:1.5em;margin:10px 0 0;color:var(--bad);font-weight:700}
+/* 음훈 없는 자료(고등 맥잡기 어휘): 한자만 한 줄로, 예문 출처 */
+.hplain{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:var(--muted)}
+.hsrc{font-size:13px;color:var(--muted)}

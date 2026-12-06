@@ -6,15 +6,24 @@
 // 낱말은 data/hanja.enc.js 에 비밀번호로 잠겨 있어요. 맞는 비밀번호를 넣으면 풀어서 시작해요.
 function startHanja(DATA) {
   "use strict";
-  var KEY = "hanuri-hanja-v1";
-    var STAGES = [
+  // 다른 페이지(예: high.html 고등 맥잡기 어휘)는 window.HANJA_CONF 로 이름·단계를 바꿔 같은 게임을 써요. 없으면 중학 한자어 그대로.
+  var CONF = window.HANJA_CONF || {};
+  var KEY = CONF.key || "hanuri-hanja-v1";
+  var STAGES = CONF.stages || [
     { kind: "hanja", from: 0, to: 5, name: "한자어 1~5" },
     { kind: "hanja", from: 5, to: 10, name: "한자어 6~10" },
     { kind: "saja", from: 0, to: 5, name: "사자성어 1~5" },
     { kind: "saja", from: 5, to: 10, name: "사자성어 6~10" },
     { kind: "all", name: "종합 복습", sub: "20개 모두 섞어서" }
   ];
-  var KIND = { hanja: "한자어", saja: "사자성어" };
+  var KIND = CONF.kind || { hanja: "한자어", saja: "사자성어" };
+  var NS = STAGES.length, LAST = NS - 1;
+  var ALLMAX = CONF.allMax || 0; // 종합 복습에서 낱말을 몇 개까지 섞을지 (0 = 모두)
+  function U(n) { return CONF.unit ? CONF.unit(n) : "어휘" + n; }
+  var TITLE = CONF.title || "중학 한자어·사자성어";
+  var PAGE_TITLE = CONF.pageTitle || "한우리 중학 한자어·사자성어";
+  function unitTitle(n) { return CONF.unitTitle ? CONF.unitTitle(n) : "어휘" + n + " 한자어·사자성어"; }
+  function zeros() { var a = []; for (var i = 0; i < NS; i++) a.push(0); return a; }
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -28,15 +37,18 @@ function startHanja(DATA) {
   var ALL = params.get("all") === "1";
 
   function starsOf(n, s) { return ((prog.stars[n] || [])[s]) || 0; }
-  function hoeDone(n) { return starsOf(n, 4) > 0; }
+  function hoeDone(n) { return starsOf(n, LAST) > 0; }
   function hoeOpen(n) { return ALL || n === DATA[0].n || prog.opened[n] || hoeDone(n - 1) || stagesPassed(n) > 0; }
   function stageOpen(n, s) { return ALL || s === 0 || starsOf(n, s - 1) > 0; }
-  function stagesPassed(n) { var c = 0; for (var s = 0; s < 5; s++) if (starsOf(n, s) > 0) c++; return c; }
+  function stagesPassed(n) { var c = 0; for (var s = 0; s < NS; s++) if (starsOf(n, s) > 0) c++; return c; }
   function hoeData(n) { for (var i = 0; i < DATA.length; i++) if (DATA[i].n === n) return DATA[i]; return null; }
 
   function wordsOf(n, s) {
     var d = hoeData(n), st = STAGES[s];
-    if (st.kind === "all") return tag(d.hanja, "hanja", n).concat(tag(d.saja, "saja", n));
+    if (st.kind === "all") {
+      var all = tag(d.hanja || [], "hanja", n).concat(tag(d.saja || [], "saja", n));
+      return ALLMAX && all.length > ALLMAX ? shuffle(all).slice(0, ALLMAX) : all;
+    }
     return tag(d[st.kind].slice(st.from, st.to), st.kind, n);
   }
   function tag(list, kind, n) { return list.map(function (w) { var o = {}; for (var k in w) o[k] = w[k]; o.kind = kind; o.n = n; return o; }); }
@@ -59,9 +71,9 @@ function startHanja(DATA) {
 
   // 1) 회차 지도
   function renderMap() {
-    $("title").textContent = "중학 한자어·사자성어";
-    document.title = "한우리 중학 한자어·사자성어";
-    var total = DATA.length * 5, done = 0;
+    $("title").textContent = TITLE;
+    document.title = PAGE_TITLE;
+    var total = DATA.length * NS, done = 0;
     DATA.forEach(function (d) { done += stagesPassed(d.n); });
     var t = $("total"); t.textContent = "";
     t.appendChild(el("span", null, "통과한 단계"));
@@ -73,11 +85,11 @@ function startHanja(DATA) {
     DATA.forEach(function (d) {
       var open = hoeOpen(d.n), done5 = hoeDone(d.n), p = stagesPassed(d.n);
       var b = el("button", "hoe" + (done5 ? " done" : "")); b.type = "button";
-      b.appendChild(document.createTextNode("어휘" + d.n));
-      b.appendChild(el("small", null, open ? (done5 ? "완료 ★" : p + " / 5단계") : "🔒 잠김"));
+      b.appendChild(document.createTextNode(U(d.n)));
+      b.appendChild(el("small", null, open ? (done5 ? "완료 ★" : p + " / " + NS + "단계") : "🔒 잠김"));
       if (open && !done5 && !nowMarked) { b.classList.add("now"); nowMarked = true; }
       b.disabled = !open;
-      b.setAttribute("aria-label", "어휘" + d.n + (open ? ", " + p + "단계 통과" : ", 잠김"));
+      b.setAttribute("aria-label", U(d.n) + (open ? ", " + p + "단계 통과" : ", 잠김"));
       b.addEventListener("click", function () { openHoe(d.n, true); });
       box.appendChild(b);
     });
@@ -86,10 +98,10 @@ function startHanja(DATA) {
   // 2) 한 회차의 5단계
   function openHoe(n, push) {
     st.n = n;
-    $("title").textContent = "어휘" + n + " 한자어·사자성어";
-    document.title = "한우리 한자 - 어휘" + n;
+    $("title").textContent = unitTitle(n);
+    document.title = PAGE_TITLE + " - " + U(n);
     if (push) try { history.replaceState(null, "", "?hoe=" + n + (ALL ? "&all=1" : "")); } catch (e) {}
-    $("hoeTitle").textContent = "어휘" + n + " · 5단계";
+    $("hoeTitle").textContent = U(n) + " · " + NS + "단계";
     var box = $("stageList"); box.textContent = "";
     STAGES.forEach(function (S, s) {
       var open = stageOpen(n, s), stars = starsOf(n, s);
@@ -115,15 +127,17 @@ function startHanja(DATA) {
   function renderStudy() {
     var w = st.pool[st.card];
     $("studyCount").textContent = (st.card + 1) + " / " + st.pool.length;
-    $("studyTag").textContent = "어휘" + st.n + " · " + (st.s + 1) + "단계 · " + KIND[w.kind] + " 먼저 공부하기";
+    $("studyTag").textContent = U(st.n) + " · " + (st.s + 1) + "단계 · " + KIND[w.kind] + " 먼저 공부하기";
     var hc = $("hChars"); hc.textContent = "";
-    for (var i = 0; i < w.h.length; i++) {
-      var c = el("span", "hch"); c.appendChild(el("b", null, w.h[i])); c.appendChild(el("span", null, w.hun[i] || "")); hc.appendChild(c);
-    }
+    if (w.hun) {
+      for (var i = 0; i < w.h.length; i++) {
+        var c = el("span", "hch"); c.appendChild(el("b", null, w.h[i])); c.appendChild(el("span", null, w.hun[i] || "")); hc.appendChild(c);
+      }
+    } else if (w.h) hc.appendChild(el("span", "hplain", w.h)); // 음훈이 없는 자료는 한자만 보여 줘요
     $("hWord").textContent = w.w;
     $("hMean").textContent = w.m;
     var ex = $("hEx"); ex.textContent = "";
-    if (w.ex) { ex.appendChild(document.createTextNode("예) ")); fillSentence(ex, w.ex, false); }
+    if (w.ex) { ex.appendChild(document.createTextNode("예) ")); fillSentence(ex, w.ex, false); if (w.src) ex.appendChild(el("span", "hsrc", " — " + w.src)); }
     $("prevStudy").disabled = st.card === 0;
     $("nextStudy").textContent = st.card === st.pool.length - 1 ? "문제 풀러 가기 →" : "다음";
   }
@@ -151,7 +165,7 @@ function startHanja(DATA) {
   function distractors(w) {
     var same = [], other = [];
     DATA.forEach(function (d) {
-      d[w.kind].forEach(function (x) { if (x.w !== w.w) (d.n === w.n ? same : other).push(x.w); });
+      (d[w.kind] || []).forEach(function (x) { if (x.w !== w.w) (d.n === w.n ? same : other).push(x.w); });
     });
     return shuffle(same).concat(shuffle(other)).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3);
   }
@@ -248,8 +262,8 @@ function startHanja(DATA) {
     var pass = st.hearts > 0, stars = pass ? st.hearts : 0;
     var best = (prog.best[st.n] || [])[st.s] || 0, newBest = pass && st.score > best;
     if (pass) {
-      var arr = prog.stars[st.n] || [0, 0, 0, 0, 0]; arr[st.s] = Math.max(arr[st.s] || 0, stars); prog.stars[st.n] = arr;
-      var b = prog.best[st.n] || [0, 0, 0, 0, 0]; b[st.s] = Math.max(b[st.s] || 0, st.score); prog.best[st.n] = b;
+      var arr = prog.stars[st.n] || zeros(); arr[st.s] = Math.max(arr[st.s] || 0, stars); prog.stars[st.n] = arr;
+      var b = prog.best[st.n] || zeros(); b[st.s] = Math.max(b[st.s] || 0, st.score); prog.best[st.n] = b;
       save();
     }
     $("resTitle").textContent = pass ? "단계 통과!" : "하트를 모두 잃었어요";
@@ -275,19 +289,19 @@ function startHanja(DATA) {
 
     var gn = $("goNext"), nextTarget = nextStage();
     gn.hidden = !(pass && nextTarget);
-    if (nextTarget) gn.textContent = nextTarget.s === 0 ? "어휘" + nextTarget.n + " 시작하기 →" : "다음 단계로 →";
-    if (pass && !nextTarget) $("scoreMsg").textContent = "어휘1~" + DATA[DATA.length - 1].n + "까지 모두 마쳤어요! 정말 대단해요 🎉";
+    if (nextTarget) gn.textContent = nextTarget.s === 0 ? U(nextTarget.n) + " 시작하기 →" : "다음 단계로 →";
+    if (pass && !nextTarget) $("scoreMsg").textContent = U(DATA[0].n) + "~" + U(DATA[DATA.length - 1].n) + "까지 모두 마쳤어요! 정말 대단해요 🎉";
     $("retry").textContent = pass ? "점수 올리기 도전" : "다시 도전";
     show("result");
   }
   function nextStage() {
-    if (st.s < 4) return { n: st.n, s: st.s + 1 };
+    if (st.s < LAST) return { n: st.n, s: st.s + 1 };
     var idx = DATA.indexOf(hoeData(st.n));
     return idx < DATA.length - 1 ? { n: DATA[idx + 1].n, s: 0 } : null;
   }
   $("goNext").addEventListener("click", function () {
     var t = nextStage(); if (!t) return;
-    if (t.n !== st.n) { st.n = t.n; try { history.replaceState(null, "", "?hoe=" + t.n + (ALL ? "&all=1" : "")); } catch (e) {} $("title").textContent = "어휘" + t.n + " 한자어·사자성어"; }
+    if (t.n !== st.n) { st.n = t.n; try { history.replaceState(null, "", "?hoe=" + t.n + (ALL ? "&all=1" : "")); } catch (e) {} $("title").textContent = unitTitle(t.n); }
     startStage(t.s);
   });
   $("retry").addEventListener("click", function () { startQuiz(); });
@@ -308,7 +322,7 @@ function startHanja(DATA) {
 
 (function () {
   "use strict";
-  var LOCK = window.HANJA_LOCK, PWKEY = "hanuri-hanja-pw";
+  var LOCK = window.HANJA_LOCK, PWKEY = (window.HANJA_CONF && window.HANJA_CONF.pwKey) || "hanuri-hanja-pw";
   function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function unlock(pw) {
     if (!LOCK || !window.crypto || !crypto.subtle) return Promise.reject(new Error("no crypto"));

@@ -6,6 +6,7 @@
 |---|---|
 | 어휘 퀴즈 | https://hanuri-ansandanwon.github.io/quiz/ |
 | 중학 한자어·사자성어 (비밀번호) | https://hanuri-ansandanwon.github.io/quiz/hanja.html |
+| 고등 맥잡기 어휘 (비밀번호, 중등과 같음) | https://hanuri-ansandanwon.github.io/quiz/high.html |
 
 ---
 
@@ -22,6 +23,13 @@
 비밀번호로 잠긴 페이지예요. 낱말은 `data/hanja.enc.js`에 암호화되어 있어서, 바꿀 때는 Claude에게 부탁해요.
 
 - `hanja.html?hoe=5` → 어휘5를 바로 열기(숙제 QR용) · `hanja.html?all=1` → 모든 단계 열기(선생님 확인용)
+
+## 고등 맥잡기 어휘 (`high.html`)
+
+『교과문학 맥잡기 1』의 교과문학 속 어휘 120개 + 실전 한자 성어 222개를 1~12회로 나눈 비밀번호 페이지예요(비밀번호는 중등과 같아요). 게임은 중등과 같은 `js/hanja.js`를 쓰고, 이름·단계는 `js/high-conf.js`에서 정해요. 회마다 6단계: 어휘 1~5 · 어휘 6~10 · 한자 성어 1~6 · 7~12 · 13~ · 종합 복습(20개). 낱말은 `data/high.enc.js`에 잠겨 있어요.
+
+- `high.html?hoe=3` → 3회를 바로 열기 · `high.html?all=1` → 모든 단계 열기(선생님 확인용)
+- 메뉴(어휘 퀴즈 첫 화면 아래)에는 작은 '고등' 글자로만 연결돼 있어요.
 
 ---
 
