@@ -4,9 +4,9 @@ window.LOCKED_FILES = [
   "name": "중1 심화반 어휘 숙제 35주.pdf",
   "label": "PDF",
   "path": "files/locked/mid1-1.bin",
-  "salt": "SaMcIgNxX47v/P0GMS5/GQ==",
-  "iv": "FtaoCJz4jYulBIBa",
+  "salt": "HYEz4B2b9edwsDsRowTUyw==",
+  "iv": "XJbsr6W9HbdmUfJl",
   "it": 250000,
-  "size": 2017586
+  "size": 2016754
  }
 ];
