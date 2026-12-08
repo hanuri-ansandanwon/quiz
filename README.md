@@ -6,6 +6,7 @@
 |---|---|
 | 어휘 퀴즈 | https://hanuri-ansandanwon.github.io/quiz/ |
 | 중학 한자어·사자성어 (비밀번호) | https://hanuri-ansandanwon.github.io/quiz/hanja.html |
+| 중1 심화반 어휘 (비밀번호, 중등과 같음) | https://hanuri-ansandanwon.github.io/quiz/mid1.html |
 | 고등 맥잡기 어휘 (비밀번호, 중등과 같음) | https://hanuri-ansandanwon.github.io/quiz/high.html |
 
 ---
@@ -25,6 +26,10 @@
 비밀번호로 잠긴 페이지예요. 낱말은 `data/hanja.enc.js`에 암호화되어 있어서, 바꿀 때는 Claude에게 부탁해요.
 
 - `hanja.html?hoe=5` → 5차시를 바로 열기(시험지 QR) · `hanja.html?all=1` → 모든 단계 열기(선생님 확인용)
+
+## 중1 심화반 어휘 (`mid1.html`)
+
+『자이스토리 중학 국어 비문학 독해 1』 어휘 총정리 DAY 01~20의 어휘 210개를 종이 숙제와 같은 1~35주(주마다 6개)로 나눈 비밀번호 페이지예요. 이름·단계는 `js/mid1-conf.js`, 낱말은 `data/mid1.enc.js`(잠김), 숙제 PDF는 `data/files-mid1.js`. 주마다 3단계: 어휘 ① · 어휘 ② · 종합 복습. `mid1.html?hoe=5` → 5주 바로 열기(숙제지 QR).
 
 ## 고등 맥잡기 어휘 (`high.html`)
 

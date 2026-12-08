@@ -5,6 +5,7 @@ import vm from "node:vm";
 
 const PAGES = {
   "index.html": ["levels", "levelList", "setup", "sessions", "cards", "flip", "quiz", "choices", "next", "result", "score"],
+  "mid1.html": ["lock", "lockForm", "pw", "map", "hoeList", "stages", "stageList", "study", "quiz", "choices", "next", "result", "score", "fileList"],
   "high.html": ["lock", "lockForm", "pw", "map", "hoeList", "stages", "stageList", "study", "quiz", "choices", "next", "result", "score"],
   "hanja.html": ["lock", "lockForm", "pw", "map", "hoeList", "stages", "stageList", "study", "quiz", "choices", "next", "result", "score"],
 };
@@ -48,7 +49,7 @@ if (vocab) {
   console.log(`어휘 퀴즈: ${months.length}개 월호, 낱말 ${n}개`);
 }
 // data/hanja.enc.js: 중학 한자어·사자성어 (비밀번호로 잠긴 낱말)
-for (const f of ["data/hanja.enc.js", "data/high.enc.js"]) if (!existsSync(f)) errors.push(f + " 가 없어요.");
+for (const f of ["data/hanja.enc.js", "data/high.enc.js", "data/mid1.enc.js"]) if (!existsSync(f)) errors.push(f + " 가 없어요.");
 if (existsSync("data/high.enc.js") && !/window\.HANJA_LOCK\s*=\s*\{\s*"salt":\s*"[^"]+",\s*"iv":\s*"[^"]+",\s*"it":\s*\d+,\s*"data":\s*"[A-Za-z0-9+/=]{100,}"\s*\}/.test(readFileSync("data/high.enc.js", "utf8"))) errors.push("data/high.enc.js: 잠긴 낱말 자료 모양이 맞지 않아요.");
 else {
   const t = readFileSync("data/hanja.enc.js", "utf8");
@@ -58,7 +59,7 @@ else {
 
 // 선생님 자료: 숙제지 링크(files/...)와 잠긴 파일(files/locked)이 실제로 있는지
 for (const page of ["index.html"]) for (const [, href] of readFileSync(page, "utf8").matchAll(/<a[^>]*\bhref="(files\/[^"]+)"/g)) if (!existsSync(href)) errors.push(`${page}: 내려받을 파일이 없어요: ${href}`);
-for (const f of ["data/files-month.js", "data/files-mid.js", "data/files-high.js"]) { const L = loadData(f, "LOCKED_FILES"); if (L) for (const x of L) if (!existsSync(x.path)) errors.push(`${f}: 잠긴 파일이 없어요: ${x.path}`); }
+for (const f of ["data/files-month.js", "data/files-mid.js", "data/files-high.js", "data/files-mid1.js"]) { const L = loadData(f, "LOCKED_FILES"); if (L) for (const x of L) if (!existsSync(x.path)) errors.push(`${f}: 잠긴 파일이 없어요: ${x.path}`); }
 
 if (errors.length) { console.error("점검 실패:\n- " + errors.join("\n- ")); process.exit(1); }
 console.log("점검 통과");
