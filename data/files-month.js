@@ -37,6 +37,24 @@ window.LOCKED_FILES = [
   "size": 295182
  },
  {
+  "label": "1월호 독서2",
+  "name": "한우리 어휘 숙제_1월호_독서2.pdf",
+  "path": "files/locked/2027-01-5.bin",
+  "salt": "swApwxmIaw9yxlZyD13AXw==",
+  "iv": "znXq68Pa4HYKiiKk",
+  "it": 250000,
+  "size": 296698
+ },
+ {
+  "label": "1월호 한뛰",
+  "name": "한우리 어휘 숙제_1월호_한뛰.pdf",
+  "path": "files/locked/2027-01-6.bin",
+  "salt": "qbkRIuh4CpBRx2ZgR27dDw==",
+  "iv": "wBfneML2C6S3ke/+",
+  "it": 250000,
+  "size": 291466
+ },
+ {
   "label": "12월호 어휘1",
   "name": "한우리 어휘 숙제_어휘1.pdf",
   "path": "files/locked/2026-12-1.bin",
