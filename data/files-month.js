@@ -91,6 +91,15 @@ window.LOCKED_FILES = [
   "size": 190787
  },
  {
+  "label": "1월호 소1",
+  "name": "한우리 어휘 숙제_1월호_소1.pdf",
+  "path": "files/locked/2027-01-11.bin",
+  "salt": "NvP4YWwjJ3rjiq1nj4vsRA==",
+  "iv": "YS12fcOhI5tNxve2",
+  "it": 250000,
+  "size": 637007
+ },
+ {
   "label": "12월호 어휘1",
   "name": "한우리 어휘 숙제_어휘1.pdf",
   "path": "files/locked/2026-12-1.bin",
