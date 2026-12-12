@@ -55,6 +55,24 @@ window.LOCKED_FILES = [
   "size": 291466
  },
  {
+  "label": "1월호 논리1",
+  "name": "한우리 어휘 숙제_1월호_논리1.pdf",
+  "path": "files/locked/2027-01-7.bin",
+  "salt": "Mhm5NGpyDKw3Z9Mr9+mNkw==",
+  "iv": "uTuPlKyBiP4K/B7U",
+  "it": 250000,
+  "size": 209906
+ },
+ {
+  "label": "1월호 지뛰",
+  "name": "한우리 어휘 숙제_1월호_지뛰.pdf",
+  "path": "files/locked/2027-01-8.bin",
+  "salt": "Z6qbi16m6A6aEWoA+qXJeQ==",
+  "iv": "dV8ZtH4BxBDJ54gn",
+  "it": 250000,
+  "size": 181172
+ },
+ {
   "label": "12월호 어휘1",
   "name": "한우리 어휘 숙제_어휘1.pdf",
   "path": "files/locked/2026-12-1.bin",
