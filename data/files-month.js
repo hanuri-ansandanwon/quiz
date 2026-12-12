@@ -1,7 +1,16 @@
-// 어휘 퀴즈 첫 화면 '선생님 자료 받기': 12월호 단계별 숙제지 (정답이 있어서 비밀번호 1919로 잠가 둬요)
+// 어휘 퀴즈 첫 화면 '선생님 자료 받기': 월호별 단계별 숙제지 (새 월호를 위에, 지난 월호는 월호 퀴즈와 함께 지워요) (정답이 있어서 비밀번호 1919로 잠가 둬요)
 window.LOCKED_FILES = [
  {
-  "label": "어휘1",
+  "label": "1월호 어휘1",
+  "name": "한우리 어휘 숙제_1월호_어휘1.pdf",
+  "path": "files/locked/2027-01-1.bin",
+  "salt": "ltiLeafzsDtKZ2e8zplnUQ==",
+  "iv": "2CTK+nlLOBMgzc4U",
+  "it": 250000,
+  "size": 295804
+ },
+ {
+  "label": "12월호 어휘1",
   "name": "한우리 어휘 숙제_어휘1.pdf",
   "path": "files/locked/2026-12-1.bin",
   "salt": "U2PXGoq87lvIh8ngTF4pGA==",
@@ -10,7 +19,7 @@ window.LOCKED_FILES = [
   "size": 83693
  },
  {
-  "label": "어휘2",
+  "label": "12월호 어휘2",
   "name": "한우리 어휘 숙제_어휘2.pdf",
   "path": "files/locked/2026-12-2.bin",
   "salt": "48Uus3xf/2jQnANXrOLxEw==",
@@ -19,7 +28,7 @@ window.LOCKED_FILES = [
   "size": 81031
  },
  {
-  "label": "독서1",
+  "label": "12월호 독서1",
   "name": "한우리 어휘 숙제_독서1.pdf",
   "path": "files/locked/2026-12-3.bin",
   "salt": "6KdpM7fhrSrEUj95aMba2A==",
@@ -28,7 +37,7 @@ window.LOCKED_FILES = [
   "size": 74781
  },
  {
-  "label": "독서2",
+  "label": "12월호 독서2",
   "name": "한우리 어휘 숙제_독서2.pdf",
   "path": "files/locked/2026-12-4.bin",
   "salt": "2sfvHZLh68CTjRi5EvM9XA==",
@@ -37,7 +46,7 @@ window.LOCKED_FILES = [
   "size": 71975
  },
  {
-  "label": "논리1",
+  "label": "12월호 논리1",
   "name": "한우리 어휘 숙제_논리1.pdf",
   "path": "files/locked/2026-12-5.bin",
   "salt": "1h7/T+3lk8rMZD6PVwsnGw==",
@@ -46,7 +55,7 @@ window.LOCKED_FILES = [
   "size": 71993
  },
  {
-  "label": "논리2",
+  "label": "12월호 논리2",
   "name": "한우리 어휘 숙제_논리2.pdf",
   "path": "files/locked/2026-12-6.bin",
   "salt": "jPq6JB2NVVzhtG0pFZDxzA==",
@@ -55,7 +64,7 @@ window.LOCKED_FILES = [
   "size": 67393
  },
  {
-  "label": "소1",
+  "label": "12월호 소1",
   "name": "한우리 어휘_소1.pdf",
   "path": "files/locked/2026-12-7.bin",
   "salt": "8bhC5L3fykWhaQNUDjqd1g==",
@@ -64,7 +73,7 @@ window.LOCKED_FILES = [
   "size": 516815
  },
  {
-  "label": "소2",
+  "label": "12월호 소2",
   "name": "한우리 어휘_소2.pdf",
   "path": "files/locked/2026-12-8.bin",
   "salt": "7V+MioihpsV114uQzoppCQ==",

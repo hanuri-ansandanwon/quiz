@@ -1,6 +1,6 @@
 // 한우리 어휘 퀴즈 (index.html)
 // 주소 끝에 ?level=어휘1 처럼 붙이면 가장 최근 월호의 그 단계 화면이 바로 열려요 (QR코드용).
-// 지난 월호는 ?month=2026-12&level=어휘1 처럼 월호를 함께 붙여요.
+// 지난 월호는 ?month=2026-12&level=어휘1 처럼 월호를 함께 붙여요. &session=2 를 붙이면 2차시가 골라져요.
 (function () {
   "use strict";
   var ALL = window.VOCAB || {};
@@ -232,5 +232,9 @@
   renderMonths();
   renderLevels();
   var want = qs.get("level");
-  if (want && V[want]) pickLevel(want, false); else show("levels");
+  if (want && V[want]) {
+    pickLevel(want, false);
+    var ses = qs.get("session"); // ?session=2 → 2차시 (QR코드용)
+    if (ses && (V[want] || []).some(function (s) { return s.session === ses + "차시"; })) { st.session = ses + "차시"; renderSessions(); }
+  } else show("levels");
 })();
